@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huellitas del Norte</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <section id="loginView" class="login-screen" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">🐾</span>
+        <div>
+          <strong>Huellitas</strong>
+          <small>DEL NORTE</small>
+        </div>
+      </div>
+
+      <h1>Iniciar sesión</h1>
+      <p class="login-description">Ingresa con tu cuenta del sistema.</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Correo electrónico</label>
+        <input
+          id="loginEmail"
+          type="email"
+          autocomplete="username"
+          required
+        >
+
+        <label for="loginPassword">Contraseña</label>
+        <input
+          id="loginPassword"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button id="loginButton" class="primary" type="submit">
+          Entrar
+        </button>
+
+        <p id="loginMessage" class="login-message" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">🐾</span>
+      <div>
+        <strong>Huellitas</strong>
+        <small>DEL NORTE</small>
+      </div>
+    </div>
+
+    <div class="nav-caption">MENÚ</div>
+    <nav id="nav" aria-label="Navegación principal"></nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      Sistema veterinario
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="pageTitle">Inicio</h1>
+
+      <div class="user">
+        <span id="userName" class="user-name">Usuario</span>
+        <button id="logoutButton" class="secondary" type="button">
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <section id="homeView" class="home-view">
+      <div class="welcome-panel">
+        <div>
+          <p id="today" class="date-label"></p>
+          <h2>Resumen general</h2>
+          <p class="welcome-text">
+            Consulta la actividad y los registros de la clínica.
+          </p>
+        </div>
+        <div class="welcome-accent" aria-hidden="true"></div>
+      </div>
+
+      <div id="stats" class="stats" aria-label="Resumen de registros"></div>
+
+      <section class="home-note">
+        <h2>Panel de control</h2>
+        <p>Selecciona una sección del menú para consultar sus registros.</p>
+      </section>
+    </section>
+
+    <section id="moduleView" class="module-view" hidden>
+      <div class="content">
+        <div class="content-head">
+          <div>
+            <h2 id="sectionTitle"></h2>
+            <p id="sectionDescription"></p>
+          </div>
+
+          <button id="addBtn" class="primary" type="button">
+            Nuevo registro
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <input
+            id="search"
+            type="search"
+            placeholder="Buscar..."
+            aria-label="Buscar registros"
+          >
+          <span id="status" class="status" hidden>Conectando</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="thead"></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div id="empty" class="empty"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Huellitas del Norte</footer>
+  </main>
+
+  <dialog id="recordDialog">
+    <form id="recordForm">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">REGISTRO</p>
+          <h2 id="formTitle">Nuevo registro</h2>
+        </div>
+        <button
+          type="button"
+          class="close"
+          id="closeDialog"
+          aria-label="Cerrar"
+        >
+          ×
+        </button>
+      </div>
+
+      <div id="fields" class="fields"></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="cancelBtn">
+          Cancelar
+        </button>
+        <button class="primary" type="submit">
+          Guardar
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
